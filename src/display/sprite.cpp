@@ -913,7 +913,9 @@ void Sprite::setPalette(Bitmap *value)
     p->palSwapSprite = value;
     
     if (!nullOrDisposed(value))
+    {
         value->ensureNonMega();
+    }
 }
 
 #define DEF_WAVE_SETTER(Name, name, type) \
