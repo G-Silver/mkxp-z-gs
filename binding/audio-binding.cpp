@@ -162,7 +162,7 @@ DEF_FADE( me )
 
 DEF_PLAY_STOP( se )
 
-RB_METHOD(audio_sePlayPan)
+RB_METHOD_GUARD(audio_sePlayPan)
 {
 	RB_UNUSED_PARAM;
 	const char *filename;
@@ -170,9 +170,10 @@ RB_METHOD(audio_sePlayPan)
 	int pitch = 100;
 	int pan = 0;
 	rb_get_args(argc, argv, "z|iii", &filename, &volume, &pitch, &pan RB_ARG_END);
-	GUARD_EXC( shState->audio().sePlayWithPan(filename, volume, pitch, pan); )
+	shState->audio().sePlayWithPan(filename, volume, pitch, pan);
 	return Qnil;
 }
+RB_METHOD_GUARD_END
 
 RB_METHOD(audioSetupMidi)
 {
