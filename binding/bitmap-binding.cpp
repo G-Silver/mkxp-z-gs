@@ -233,7 +233,7 @@ RB_METHOD_GUARD(bitmapSwapColor) {
   oc = getPrivateDataCheck<Color>(vOC, ColorType);
   nc = getPrivateDataCheck<Color>(vNC, ColorType);
 
-  GUARD_EXC(b->swapColor(*oc, *nc););
+  GFX_GUARD_EXC(b->swapColor(*oc, *nc););
 
   return self;
 }
@@ -246,7 +246,7 @@ RB_METHOD_GUARD(bitmapSwapPalette){
   char* pNC;
   rb_get_args(argc, argv, "zz", &pOC, &pNC RB_ARG_END);
 
-  GUARD_EXC(b->swapPalette(pOC, pNC););
+  GFX_GUARD_EXC(b->swapPalette(pOC, pNC););
   return self;
 }
 RB_METHOD_GUARD_END
