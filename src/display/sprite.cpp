@@ -1058,14 +1058,14 @@ void Sprite::draw()
             shader.setShouldRenderPattern(false);
         }
 
-        // if (p->palSwapSprite) {
-        //     shader.setPaletteSprite(p->palSwapSprite->getGLTypes().tex, Vec2(p->palSwapSprite->width(), p->palSwapSprite->height()));
-        //     shader.setPaletteIndex(p->paletteIndex);
-        //     shader.setShouldRenderPalette(true);
-        // }
-        // else {
-        //     shader.setShouldRenderPalette(false);
-        // }
+        if (p->palSwapSprite) {
+            shader.setPaletteSprite(p->palSwapSprite->getGLTypes().tex, Vec2(p->palSwapSprite->width(), p->palSwapSprite->height()));
+            shader.setPaletteIndex(p->paletteIndex);
+            shader.setShouldRenderPalette(true);
+        }
+        else {
+            shader.setShouldRenderPalette(false);
+        }
         
         shader.setInvert(p->invert);
         

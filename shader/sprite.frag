@@ -114,11 +114,6 @@ void main()
 {
 	/* Sample source color */
 	vec4 frag = texture2D(texture, v_texCoord);
-
-    /* Apply palette change via shader */
-    if (renderPalette) {
-        frag = findAltColor(frag);
-    }
     
     /* Apply pattern */
     if (renderPattern) {
