@@ -2751,7 +2751,7 @@ void Bitmap::swapColor(const Color &ogColor, const Color &newColor){
 	for (int y = 0; y < height(); y++) {
 		for (int x = 0; x < width(); x++) {
 			oc = getPixel(x,y);
-			if ((oc.red == curColor.red) && (oc.green == curColor.green) && (oc.blue == curColor.blue) && (oc.alpha > 0)) { // Ignore if target pixel is transparent
+			if ((oc.red == ogColor.red) && (oc.green == ogColor.green) && (oc.blue == ogColor.blue)){
 				setPixel(x,y,newColor);
 			}
 		}
@@ -2806,7 +2806,7 @@ void Bitmap::swapPalette(char* og_palette,char* palette){
 
 			for (i = 0; i < size; i++) {
 				Color curColor = ogPalette.at(i);
-				if ((oc.red == curColor.red) && (oc.green == curColor.green) && (oc.blue == curColor.blue)) {
+				if ((oc.red == curColor.red) && (oc.green == curColor.green) && (oc.blue == curColor.blue) && (oc.alpha > 0)) { // Ignore if target pixel is transparent
 					changeAt = i;
 				}
 			}
