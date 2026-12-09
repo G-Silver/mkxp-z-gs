@@ -233,7 +233,7 @@ RB_METHOD_GUARD(bitmapSwapColor) {
   oc = getPrivateDataCheck<Color>(vOC, ColorType);
   nc = getPrivateDataCheck<Color>(vNC, ColorType);
 
-  GFX_GUARD_EXC(b->swapColor(*oc, *nc););
+  GFX_GUARD_EXC(b->swapColor(oc, nc););
 
   return self;
 }

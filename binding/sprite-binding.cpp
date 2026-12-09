@@ -56,6 +56,7 @@ DEF_GFX_PROP_OBJ_REF(Sprite, Bitmap, Pattern, "pattern")
 DEF_GFX_PROP_OBJ_VAL(Sprite, Rect, SrcRect, "src_rect")
 DEF_GFX_PROP_OBJ_VAL(Sprite, Color, Color, "color")
 DEF_GFX_PROP_OBJ_VAL(Sprite, Tone, Tone, "tone")
+DEF_GFX_PROP_OBJ_REF(Sprite, Bitmap, Palette, "palette")
 
 DEF_GFX_PROP_I(Sprite, X)
 DEF_GFX_PROP_I(Sprite, Y)
@@ -66,6 +67,7 @@ DEF_GFX_PROP_I(Sprite, BushOpacity)
 DEF_GFX_PROP_I(Sprite, Opacity)
 DEF_GFX_PROP_I(Sprite, BlendType)
 DEF_GFX_PROP_I(Sprite, PatternBlendType)
+DEF_GFX_PROP_I(Sprite, PaletteIndex)
 DEF_GFX_PROP_I(Sprite, PatternOpacity)
 DEF_GFX_PROP_I(Sprite, PatternScrollX)
 DEF_GFX_PROP_I(Sprite, PatternScrollY)
@@ -152,6 +154,9 @@ void spriteBindingInit() {
     INIT_PROP_BIND(Sprite, PatternZoomX, "pattern_zoom_x");
     INIT_PROP_BIND(Sprite, PatternZoomY, "pattern_zoom_y");
     INIT_PROP_BIND(Sprite, Invert, "invert");
+
+    INIT_PROP_BIND(Sprite, Palette, "palette");
+    INIT_PROP_BIND(Sprite, PaletteIndex, "palette_index");
     
     INIT_PROP_BIND(Sprite, WaveAmp, "wave_amp");
     INIT_PROP_BIND(Sprite, WaveLength, "wave_length");
