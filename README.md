@@ -22,6 +22,12 @@ It supports Windows, Linux (x86, ARM, and POWER), and both Intel and Apple Silic
 
 mkxp-z is licensed under the GNU General Public License v2+. However, if you build mkxp-z with the `openssl` option turned on (which is the default), you will also need to comply with OpenSSL's Apache v2 license, which in practice means that the resulting binaries are licensed under GPLv3.
 
+## What this fork adds
+- Bitmap color/palette swapping (thanks to <a href="https://github.com/mlequime/mkxp-z/tree/master">Marc L.</a>)
+- Audio panning (the file must be mono)
+
+<b> This fork's primary use is for Pokemon Amethyst, a Pokemon fangame. Anyone is free to use this fork though, especially since the only added feature is one written by someone else, just ported to the latest version of mkxp-z! </b>
+
 ## Bindings
 Bindings provide the glue code for an interpreted language environment to run game scripts in. mkxp-z focuses on MRI and as such the mruby and null bindings are not included.
 

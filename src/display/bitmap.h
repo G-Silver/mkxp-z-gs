@@ -167,6 +167,9 @@ public:
 	/* Creates a surface and assigns it to p->surface */
 	void createSurface() const;
 
+	void swapColor(const Color &ogColor,const Color &newColor);
+	void swapPalette(char* ogPalette, char* newPalette);
+	
 	Color getPixel(int x, int y) const;
 	void setPixel(int x, int y, const Color &color);
     

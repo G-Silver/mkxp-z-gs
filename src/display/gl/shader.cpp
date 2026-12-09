@@ -543,6 +543,10 @@ SpriteShader::SpriteShader()
     GET_U(patternScroll);
     GET_U(patternZoom);
     GET_U(invert);
+	GET_U(paletteId);
+	GET_U(palTexture);
+	GET_U(paletteSizeInv);
+	GET_U(renderPalette);
 }
 
 void SpriteShader::setSpriteMat(const float value[16])
@@ -617,6 +621,22 @@ void SpriteShader::setPatternZoom(const Vec2 &zoom)
 void SpriteShader::setInvert(bool value)
 {
     gl.Uniform1i(u_invert, value);
+}
+
+void SpriteShader::setPaletteSprite(const TEX::ID palette, const Vec2 &dimensions)
+{
+    setTexUniform(u_palTexture, 1, palette);
+    gl.Uniform2f(u_paletteSizeInv, 1.f / dimensions.x, 1.f / dimensions.y);
+}
+
+void SpriteShader::setPaletteIndex(int index)
+{
+	gl.Uniform1i(u_paletteId, index);
+}
+
+void SpriteShader::setShouldRenderPalette(bool value)
+{
+	gl.Uniform1i(u_renderPalette, value);
 }
 
 

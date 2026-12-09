@@ -91,6 +91,9 @@ struct SpritePrivate
     NormValue patternOpacity;
     Vec2 patternScroll;
     Vec2 patternZoom;
+
+    Bitmap *palSwapSprite;
+    int paletteIndex;
     
     bool invert;
     
@@ -147,7 +150,9 @@ struct SpritePrivate
     invert(false),
     isVisible(false),
     color(&tmp.color),
-    tone(&tmp.tone)
+    tone(&tmp.tone),
+    palSwapSprite(0),
+    paletteIndex(0)
     
     {
         updateSrcRectCon();
@@ -667,6 +672,7 @@ DEF_ATTR_RD_SIMPLE(Sprite, BushDepth,  int,     p->bushDepth)
 DEF_ATTR_RD_SIMPLE(Sprite, BlendType,  int,     p->blendType)
 DEF_ATTR_RD_SIMPLE(Sprite, Pattern,    Bitmap*, p->pattern)
 DEF_ATTR_RD_SIMPLE(Sprite, PatternBlendType, int, p->patternBlendType)
+DEF_ATTR_RD_SIMPLE(Sprite, Palette,    Bitmap*, p->palSwapSprite)
 DEF_ATTR_RD_SIMPLE(Sprite, Width,      int,     p->realSrcRect->width)
 DEF_ATTR_RD_SIMPLE(Sprite, Height,     int,     p->realSrcRect->height)
 DEF_ATTR_RD_SIMPLE(Sprite, WaveAmp,    int,     p->wave.amp)
@@ -680,6 +686,7 @@ DEF_ATTR_SIMPLE(Sprite, SrcRect,     Rect&,  *p->realSrcRect)
 DEF_ATTR_SIMPLE(Sprite, Color,       Color&, *p->color)
 DEF_ATTR_SIMPLE(Sprite, Tone,        Tone&,  *p->tone)
 DEF_ATTR_SIMPLE(Sprite, PatternTile, bool, p->patternTile)
+DEF_ATTR_SIMPLE(Sprite, PaletteIndex, int, p->paletteIndex)
 DEF_ATTR_SIMPLE(Sprite, PatternOpacity, int, p->patternOpacity)
 DEF_ATTR_SIMPLE(Sprite, PatternScrollX, int, p->patternScroll.x)
 DEF_ATTR_SIMPLE(Sprite, PatternScrollY, int, p->patternScroll.y)
@@ -856,6 +863,9 @@ void Sprite::setBlendType(int type)
         case BlendSubstraction :
             p->blendType = BlendSubstraction;
             return;
+        case BlendNormalSubstraction :
+            p->blendType = BlendNormalSubstraction;
+            return;
     }
 }
 
@@ -891,6 +901,19 @@ void Sprite::setPatternBlendType(int type)
             p->patternBlendType = BlendSubstraction;
             return;
     }
+}
+
+void Sprite::setPalette(Bitmap *value)
+{
+    guardDisposed();
+    
+    if (p->palSwapSprite == value)
+        return;
+    
+    p->palSwapSprite = value;
+    
+    if (!nullOrDisposed(value))
+        value->ensureNonMega();
 }
 
 #define DEF_WAVE_SETTER(Name, name, type) \
@@ -957,7 +980,8 @@ void Sprite::draw()
     flashing              ||
     p->bushDepth != 0     ||
     p->invert             ||
-    (p->pattern && !p->pattern->isDisposed());
+    (p->pattern && !p->pattern->isDisposed()) ||
+    (p->palSwapSprite && !p->palSwapSprite->isDisposed());
     
     int scalingMethod = NearestNeighbor;
 
@@ -1032,6 +1056,15 @@ void Sprite::draw()
         }
         else {
             shader.setShouldRenderPattern(false);
+        }
+
+        if (p->palSwapSprite) {
+            shader.setPaletteSprite(p->palSwapSprite->getGLTypes().tex, Vec2(p->palSwapSprite->width(), p->palSwapSprite->height()));
+            shader.setPaletteIndex(p->paletteIndex);
+            shader.setShouldRenderPalette(true);
+        }
+        else {
+            shader.setShouldRenderPalette(false);
         }
         
         shader.setInvert(p->invert);

@@ -25,6 +25,49 @@ varying vec2 v_patCoord;
 const vec3 lumaF = vec3(.299, .587, .114);
 const vec2 repeat = vec2(1, 1);
 
+// for palette swapping via shader
+
+#define Transparent vec4(.0,.0,.0,.0)
+#define Tolerance 0.010
+//If you feel like your colors should be matching but aren't, increase this number a bit.
+
+uniform sampler2D palTexture;
+uniform float paletteId;
+uniform vec2 paletteSizeInv;
+uniform bool renderPalette;
+
+// = = = = = = = = = = =
+// palette swap via shader, thanks PixelatedPope
+// = = = = = = = = = = =
+vec4 findAltColor(vec4 inCol)
+{
+    if(inCol.a == 0.) return Transparent;
+    
+    float dist;
+    vec2 testPos;
+    vec4 leftCol;
+    float limit1 = paletteSizeInv.x * 0.5;
+    float limit2 = paletteSizeInv.y * 0.5;
+    float limit3 = 1.0 + (limit1);
+    float limit4 = 1.0 + (limit2);
+    for(float i = limit2; i < limit4; i+=paletteSizeInv.y )
+    {
+			testPos = vec2(limit1, i);
+            leftCol = texture2D( palTexture, testPos);
+        
+			dist = distance(leftCol, inCol);
+            
+	        if(dist < Tolerance)
+            {
+		        testPos = vec2(limit1 + paletteSizeInv.x * floor(paletteId + 1.0), i);
+                //return mix(texture2D(palTexture, vec2(testPos.x - paletteSizeInv.x, testPos.y)), texture2D(palTexture, testPos), fract(paletteId));
+                return texture2D(palTexture, testPos);
+                //return vec4(0, 0, 0, 1);
+            }
+    }
+    return inCol;
+}
+
 
 // = = = = = = = = = = =
 // mixing functions, from https://github.com/jamieowen/glsl-blend
@@ -71,6 +114,11 @@ void main()
 {
 	/* Sample source color */
 	vec4 frag = texture2D(texture, v_texCoord);
+
+    /* Apply palette change via shader */
+    if (renderPalette) {
+        frag = findAltColor(frag);
+    }
     
     /* Apply pattern */
     if (renderPattern) {
